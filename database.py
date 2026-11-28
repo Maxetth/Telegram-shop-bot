@@ -1,9 +1,13 @@
 import sqlite3
+import os
+
 from datetime import datetime
+
+DATABASE_PATH = os.getenv("DATABASE.PATH", "users.db")
 
 
 def create_database():
-    conn = sqlite3.connect("users.db")
+    conn = sqlite3.connect("DATABASE.PATH")
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -21,7 +25,7 @@ def create_database():
 
 
 def register_user(user_id, username, first_name, last_name):
-    conn = sqlite3.connect("users.db")
+    conn = sqlite3.connect("DATABASE.PATH")
     cursor = conn.cursor()
 
     cursor.execute(
@@ -58,7 +62,7 @@ def register_user(user_id, username, first_name, last_name):
     return is_new_user
 
 def get_user(user_id):
-    conn = sqlite3.connect("users.db")
+    conn = sqlite3.connect("DATABASE.PATH")
     cursor = conn.cursor()
 
     cursor.execute(
